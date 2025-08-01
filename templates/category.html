@@ -8,6 +8,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 {% block title %}{{ SITENAME }} - Category: {{ category }}{% endblock %}
 
+{% block meta %}
+    <meta name="author" content="{{ AUTHOR }}" />
+    <meta name="keywords" content="{{ category }}" />
+{% endblock %}
+
 {% block content_title %}
 <h2>Category: {{ category }}</h2>
 {% endblock %}

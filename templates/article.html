@@ -27,6 +27,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 {% endblock %}
 
+{% block meta %}
+    {% if article.author %}
+    <meta name="author" content="{{ article.author }}" />
+    {% else %}
+    <meta name="author" content="{{ AUTHOR }}" />
+    {% endif %}
+{% endblock %}
+
 {% block opengraph %}
     <meta property="og:site_name" content="{{ SITENAME }}" />
     <meta property="og:type" content="article"/>
