@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 <!DOCTYPE html>
-<html lang="{% block html_lang %}{{ DEFAULT_LANG }}{% endblock html_lang %}">
+<html lang="{% block html_lang %}{{ DEFAULT_LANG }}{% endblock html_lang %}" prefix="og: http://ogp.me/ns# fb: https://www.facebook.com/2008/fbml">
 <head>
 	{% block head %}
     <title>{% block title %}{{ SITENAME }}{% endblock title %}</title>
@@ -38,6 +38,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     {% if TAG_FEED_RSS and tag %}
     <link href="{{ FEED_DOMAIN }}/{% if TAG_FEED_RSS_URL %}{{ TAG_FEED_RSS_URL.format(slug=tag.slug) }}{% else %}{{ TAG_FEED_RSS.format(slug=tag.slug) }}{% endif %}" type="application/rss+xml" rel="alternate" title="{{ SITENAME }} Tags RSS Feed" />
     {% endif %}
+    {% block opengraph %}
+    <meta property="og:site_name" content="{{ SITENAME }}" />
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="{{ SITENAME }}"/>
+    <meta property="og:url" content="{{ SITEURL }}"/>
+    {% endblock %}
     {% endblock head %}
 </head>
 

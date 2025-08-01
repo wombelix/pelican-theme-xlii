@@ -23,6 +23,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   
 {% endblock %}
 
+{% block opengraph %}
+    <meta property="og:site_name" content="{{ SITENAME }}" />
+    <meta property="og:type" content="article"/>
+    <meta property="og:title" content="{{ page.title|striptags|escape }}"/>
+    <meta property="og:url" content="{{ SITEURL }}/{{ page.url }}"/>
+    {% if page.description %}
+    <meta property="og:description" content="{{ page.description|striptags|escape }}" />
+    {% endif %}
+{% endblock %}
+
 {% block content %}
   <header>
     <h2 class="entry-title">
